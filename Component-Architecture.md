@@ -38,3 +38,15 @@ Components integrate by means of shared resources. Components can make use of re
 
 ![](https://github.com/dnvriend/sbt-sam/blob/master/img/7_component_integration.png)
 
+## Core components and Dynamic components
+The model defines 'core' and 'dynamic' component where 'core' components manage 'dynamic' components. Core components create and manage the life cycle of 'dynamic' components.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/8_core_components_manage_dynamic_components.png)
+
+## Generic Component Definition
+A generic component consists of `compute`, `storage`, `api` and `security` resources and the model can be extended to use any resources that the component needs to function.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/9_generic_components.png)
+
+## Component Core Resources
+A component consists.

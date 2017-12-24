@@ -49,4 +49,65 @@ A generic component consists of `compute`, `storage`, `api` and `security` resou
 ![](https://github.com/dnvriend/sbt-sam/blob/master/img/9_generic_components.png)
 
 ## Component Core Resources
-A component consists.
+A component consists of 'core' resources `compute`, `storage`, `api` and `security`. 
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/10_component_core_resources.png)
+
+## Components can consume external resources
+A Component is a collection of resources. Components can expose resources. Components can also use/consume external resources like a 'kinesis' resource that is exposed by another component.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/11_components_can_consume_external_resources.png)
+
+## External resources can be consumed by multiple components
+Multiple components can use/consume exposed resources like eg. a 'kinesis' resource that has been exposed by another component.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/12_components_can_consume_external_resources.png)
+
+## Components need an event driven runtime
+In order to function, a component needs an event driven runtime environment, based on resource oriented composable primitives.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/13_component_requires_event_driven_runtime.png)
+
+## SBT-SAM defines event driven, resource oriented components
+sbt-sam, defines event driven, resource oriented components. These components define three APIs:
+
+- Control - (synchronous) - API Gateway
+- Notification - (pub/sub) - SNS
+- Data Movement - data transport - Kinesis
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/14_sbt_sam_defined_resource_oriented_event_driven_components.png)
+
+## SBT-SAM components
+sbt-sam components define components that are focused on a task, are composed of resources and use core resources:  `compute`, `storage`, `api` and `security`. 
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/15_component_to_sam_model.png)
+
+## Reference SBT-SAM Component - Schema Repository
+An example sbt-sam component is eg. the 'schema repository. The schema repository has a single focus, 'managing schema definitions', it is made of lambda, dynamodb, api-gateway, policy and cognito resources. Such a component is viable within 1..3 days.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/16_example_sam_component.png)
+
+## SBT-SAM component implementation details
+To map from a 'component' to an 'sbt-sam' component, the following technical choices have been made:
+
+- Compute: Lambda function implemented by means of a Lambda event handler, tagged by annotation
+- Storage: Definition of a storage resource in typesafe config preferred DynamoDB,
+- API: API gateway composed of http handlers optionally secured by cognito by means of user pools
+- Security: Resource security by means of roles and policies, and API security by means of Cognito
+- Imports: Resource imports by means of CloudFormation Arn resource exports either on typesafe config resource or annotated event handler,
+- Exports: Exports by means of typesafe config by means of attribute of a resource using CloudFormation output.
+- Supported non-core resources: S3, Kinesis, SNS, Schedule, by means of typesafe config or annotated event handler.
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/17_sam_model.png)
+
+## Translation to the reference schema repo component
+The component model translates to the reference 'schema repo' component as follows:
+
+- Compute: Http Handler Lambda annotated with API resource,
+- Storage: DynamoDB single table with key/value and JSON payload
+- API: Http Handler per path per method
+- Security: AWS Managed resource policies and Cognito userpool with 'SRP' and authorized users and clientId
+- Imports: None
+- Exports: None
+
+![](https://github.com/dnvriend/sbt-sam/blob/master/img/18_sam_example_component.png)

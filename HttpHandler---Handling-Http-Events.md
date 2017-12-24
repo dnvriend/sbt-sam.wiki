@@ -1,5 +1,5 @@
 # HttpHandler - Handling Http Events
-Http requests are handled by means of [API Gateway](https://aws.amazon.com/api-gateway/). sbt-sam is instructed to wire the lambda by means of the `HttpHandler` annotation. `sbt-sam` relies heavily on [play-json](https://www.playframework.com/documentation/2.6.x/ScalaJson) for all its JSON work.
+Http requests are handled by means of [API Gateway](https://aws.amazon.com/api-gateway/) that emits [Api Events](https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api). sbt-sam is instructed to wire the lambda by means of the `HttpHandler` annotation. `sbt-sam` relies heavily on [play-json](https://www.playframework.com/documentation/2.6.x/ScalaJson) for all its JSON work.
 
 ## Example
 The following shows an example `HelloWorldHandler`:

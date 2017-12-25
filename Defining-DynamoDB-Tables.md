@@ -27,7 +27,11 @@ dynamodb {
       name = id
       type = S
     }
-    stream = KEYS_ONLY
+    stream = KEYS_ONLY // only the key attributes of the modified item.
+//    stream = NEW_IMAGE // the entire item, as it appears after it was modified.
+//    stream = OLD_IMAGE // the entire item, as it appeared before it was modified.
+//    stream = NEW_AND_OLD_IMAGES // both the new and the old images of the item.
+
     rcu = 1
     wcu = 1
   }
@@ -67,7 +71,10 @@ dynamodb {
           type = S
         }
 
-        projection-type = ALL
+        projection-type = ALL // All of the table attributes are projected into the index
+//        projection-type = INCLUDE // Only the specified table attributes are projected into the index. The list of projected attributes are in NonKeyAttributes.
+//        projection-type = KEYS_ONLY // Only the index and primary keys are projected into the index
+
         rcu = 1
         wcu = 1
       }

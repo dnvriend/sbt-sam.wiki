@@ -38,7 +38,7 @@ The `HttpHandler` defines the following properties:
 
 Every handler defines common properties for compute like:
 - memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
-- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- timeout: the invocation timeout set for the lambda. Each invocation has a timeout and by default is set to 300 seconds. Every invocation following the previous one starts with the same timeout, which by default is 300 seconds. This value must not be set lower than 60 seconds, because of JVM startup time due to cold start.
 - description: a description for the compute.
 
 ```scala
@@ -76,7 +76,7 @@ dynamodb {
 
 Every handler defines common properties for compute like:
 - memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
-- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- timeout: the invocation timeout set for the lambda. Each invocation has a timeout and by default is set to 300 seconds. Every invocation following the previous one starts with the same timeout, which by default is 300 seconds. This value must not be set lower than 60 seconds, because of JVM startup time due to cold start.
 - description: a description for the compute.
 
 
@@ -101,7 +101,7 @@ The `KinesisConf` defines the following properties:
 
 Every handler defines common properties for compute like:
 - memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
-- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- timeout: the invocation timeout set for the lambda. Each invocation has a timeout and by default is set to 300 seconds. Every invocation following the previous one starts with the same timeout, which by default is 300 seconds. This value must not be set lower than 60 seconds, because of JVM startup time due to cold start.
 - description: a description for the compute.
 
 ```scala
@@ -122,7 +122,7 @@ The `SNSConf` defines the following properties:
 
 Every handler defines common properties for compute like:
 - memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
-- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- timeout: the invocation timeout set for the lambda. Each invocation has a timeout and by default is set to 300 seconds. Every invocation following the previous one starts with the same timeout, which by default is 300 seconds. This value must not be set lower than 60 seconds, because of JVM startup time due to cold start.
 - description: a description for the compute.
 
 ```scala
@@ -141,7 +141,7 @@ The `SNSConf` defines the following properties:
 
 Every handler defines common properties for compute like:
 - memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
-- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- timeout: the invocation timeout set for the lambda. Each invocation has a timeout and by default is set to 300 seconds. Every invocation following the previous one starts with the same timeout, which by default is 300 seconds. This value must not be set lower than 60 seconds, because of JVM startup time due to cold start.
 - description: a description for the compute.
 
 ```scala

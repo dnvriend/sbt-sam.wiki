@@ -93,4 +93,63 @@ public @interface DynamoHandler {
 }
 ```
 
-## 
+## KinesisConf
+The `KinesisConf` defines the following properties:
+- stream: the name of the stream as defined in `sam.conf`
+- batch size: number of messages that will be delivered to compute in a single message
+- startingPosition: TRIM_HORIZON or LATEST
+
+Every handler defines common properties for compute like:
+- memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
+- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- description: a description for the compute.
+
+```scala
+@Retention(RetentionPolicy.RUNTIME)
+public @interface KinesisConf {
+    String stream() default "";
+    int batchSize() default 100;
+    String startingPosition() default "LATEST";
+    int memorySize() default 1024;
+    int timeout() default 300;
+    String description() default "";
+}
+```
+
+## SNSConf
+The `SNSConf` defines the following properties:
+- stream: the name of the topic as defined in `sam.conf`
+
+Every handler defines common properties for compute like:
+- memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
+- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- description: a description for the compute.
+
+```scala
+@Retention(RetentionPolicy.RUNTIME)
+public @interface SNSConf {
+    String topic() default "";
+    int memorySize() default 1024;
+    int timeout() default 300;
+    String description() default "";
+}
+```
+
+## ScheduleConf
+The `SNSConf` defines the following properties:
+- schedule: self trigger computation by means of [a rate expression](http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#RateExpressions)
+
+Every handler defines common properties for compute like:
+- memorySize: the memory size that will be available to compute. This number can be increased by 64MB, from 128MB up to 3008MB. Most simple Scala-based compute need 256MB to operate. 
+- timeout: the timeout set for the lambda. It defaults to 300 seconds, which is 5 minutes. The lambda will be shut down after the timeout, and created after the next invocation that follows the timeout. You will be billed for the invocation time, the time it takes for computation to complete, which is limited by the timeout value.
+- description: a description for the compute.
+
+```scala
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ScheduleConf {
+    String schedule() default "rate(1 minute)";
+    int memorySize() default 1024;
+    int timeout() default 300;
+    String description() default "";
+}
+```
